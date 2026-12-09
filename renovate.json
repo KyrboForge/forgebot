@@ -1,5 +1,6 @@
 {
-	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
-	"extends": ["github>KyrboForge/actions:renovate-preset"],
-	"rebaseWhen": "behind-base-branch"
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "github>KyrboForge/actions:renovate-preset"
+  ]
 }
