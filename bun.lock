@@ -14,7 +14,7 @@
     "apps/chatgpt-plugin": {
       "name": "@forgebot/chatgpt-plugin",
       "dependencies": {
-        "hono": "^4.12.27",
+        "hono": "^5.0.0",
       },
     },
     "apps/worker": {
@@ -25,7 +25,7 @@
         "@forgebot/github": "workspace:*",
         "@forgebot/logger": "workspace:*",
         "@forgebot/plugin-hello": "workspace:*",
-        "hono": "^4.12.27",
+        "hono": "^5.0.0",
       },
       "devDependencies": {
         "@forgebot/testing": "workspace:*",
@@ -217,7 +217,7 @@
 
     "content-type": ["content-type@3.1.1", "", {}, "sha512-GW4qUsfFo59d0HbUibDlWv5wPz+vAAcaTWbKIuKCf0JkC7wWkSyf8f13IpXn5JkeMlB2P8iTSSIjwXljorg2vA=="],
 
-    "hono": ["hono@4.12.27", "", {}, "sha512-1yrb/+w6HWQJrUCLkJ2IF5jNIPvvFkblV5RNOYl6bV+OA6p9GLcMpHFFGTosSvHvcAUibuUukRqhlYI4z32C7Q=="],
+    "hono": ["hono@5.0.0", "", {}, "sha512-+EP4+PFiq78pifh+iQKBQFkavoP37i+ZAPaV1cVdU+fpBRe25Sp1M2pwZb01Ixt5d3GL5Hndtv9V9pGHgw7hxw=="],
 
     "json-with-bigint": ["json-with-bigint@3.5.12", "", {}, "sha512-uwbF/wSSuOgC7qqlq27Xp5B6a2MHVug3t0idZdTqu0JnlFvgJuH7ju+KAk/J06C7GfhoYy2gnb9wz2INqcne7w=="],
 
