@@ -19,7 +19,7 @@
 		"@forgebot/github": "workspace:*",
 		"@forgebot/logger": "workspace:*",
 		"@forgebot/plugin-hello": "workspace:*",
-		"hono": "^4.12.27"
+		"hono": "^5.0.0"
 	},
 	"devDependencies": {
 		"@forgebot/testing": "workspace:*"

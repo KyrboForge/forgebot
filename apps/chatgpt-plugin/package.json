@@ -11,6 +11,6 @@
 		"start": "bun run src/index.ts"
 	},
 	"dependencies": {
-		"hono": "^4.12.27"
+		"hono": "^5.0.0"
 	}
 }
