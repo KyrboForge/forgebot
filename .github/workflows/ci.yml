@@ -40,7 +40,6 @@ jobs:
       - name: Check if analysis is enabled
         id: sonar-enabled
         if: >-
-          vars.SONAR_ENABLED == 'true' &&
           ((github.event_name == 'pull_request' &&
             github.event.pull_request.head.repo.full_name == github.repository &&
             github.event.pull_request.base.ref == github.event.repository.default_branch &&
@@ -56,17 +55,15 @@ jobs:
         id: sonar-coverage
         if: steps.sonar-enabled.outputs.enabled == 'true'
         run: bun run check:coverage
-      - name: Publish SonarQube Cloud analysis
+      - name: Upload Sonar coverage
         if: steps.sonar-coverage.outcome == 'success'
         continue-on-error: true
-        uses: KyrboForge/actions/sonar-scan@cd80740db7856b6e4906e140b5dd0086411008bf # main
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          organization: ${{ vars.SONAR_ORGANIZATION }}
-          coverage-reports: |
-            coverage/unit/lcov.info
-            coverage/integration/lcov.info
+          name: sonar-coverage
+          path: coverage/
+          if-no-files-found: error
+          retention-days: 1
 
       - name: Save successful Bun dependency cache
         if: >-
@@ -79,6 +76,24 @@ jobs:
         with:
           path: ~/.bun/install/cache
           key: ${{ steps.bun-cache.outputs.cache-primary-key }}
+
+  sonar:
+    needs: quality
+    if: >-
+      (github.event_name == 'pull_request' &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       github.event.pull_request.base.ref == github.event.repository.default_branch &&
+       github.actor != 'dependabot[bot]') ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    permissions:
+      contents: read
+      id-token: write
+    uses: KyrboForge/actions/.github/workflows/sonar-artifact.yml@adf4fcd5942192e5ab6bf13a11e26f60747159c5 # main
+    with:
+      artifact-name: sonar-coverage
+      coverage-reports: |
+        coverage/unit/lcov.info
+        coverage/integration/lcov.info
 
   ci-gate:
     name: CI Gate
